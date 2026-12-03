@@ -112,12 +112,12 @@
   <main class="wrap">
     <div class="heading"><span class="eyebrow">APPLICATION TECHNICIEN</span><h1>Mon pointage,<br>en quelques clics.</h1><p>Vos chantiers mémorisés, plusieurs pointages possibles par jour. En direct ou en saisie manuelle.</p></div>
     <div class="tabs" role="tablist" aria-label="Type de démarche"><button type="button" role="tab" class="tab active" id="newTab" aria-selected="true">Nouveau pointage</button><button type="button" role="tab" class="tab" id="correctTab" aria-selected="false">Corriger un pointage</button></div>
-    <div class="demo"><strong>Version 4.1 — démonstration locale avec aperçu photo et lecture d’étiquette.</strong> Les pointages et photos ne sont pas envoyés à NOVELTY. Les chantiers et pointages de démonstration peuvent être conservés <strong>sur cet appareil</strong> ; ne l’utilisez pas pour de vrais pointages avant connexion au système Microsoft.</div>
+    <div class="demo"><strong>Version 4.2 — envoi par e-mail avec validation.</strong> Après vérification, votre messagerie s’ouvre avec les données du pointage préremplies. Vous devez envoyer le message vous-même. Un responsable valide ensuite le pointage avant son intégration dans NOVELTY. La photo reste sur ce téléphone et n’est pas jointe automatiquement.</div>
     <div id="flash" role="alert"></div>
     <form id="form" novalidate>
       <section class="card"><div class="section-head"><span class="num">01</span><div><h2>Mes informations</h2><p>Vos coordonnées restent mémorisées sur ce téléphone</p></div></div>
         <div class="field"><label class="label" for="technicien">Nom et prénom <span class="required">*</span></label><input id="technicien" name="technicien" autocomplete="name" type="text" placeholder="Ex. : Alex Martin" required /></div>
-        <button type="button" class="small-link" id="clearProfile">Modifier / effacer mon profil mémorisé</button><div class="field"><label class="label" for="email">Adresse e-mail <span style="font-weight:400;color:#748898">(facultatif dans la démo)</span></label><input id="email" name="email" autocomplete="email" type="email" placeholder="Pour la confirmation du pointage" /></div>
+        <button type="button" class="small-link" id="clearProfile">Modifier / effacer mon profil mémorisé</button><div class="field"><label class="label" for="email">Adresse e-mail <span style="font-weight:400;color:#748898">(adresse déclarée au responsable)</span></label><input id="email" name="email" autocomplete="email" type="email" placeholder="Pour la confirmation du pointage" /></div>
       </section>
       <section class="card"><div class="section-head"><span class="num">02</span><div><h2>Mes horaires</h2><p>Touchez un horaire ou utilisez « Maintenant »</p></div></div>
         <div class="modepick" role="group" aria-label="Mode de pointage"><button type="button" id="modeLive" class="modebtn active" aria-pressed="true">● En direct</button><button type="button" id="modeManual" class="modebtn" aria-pressed="false">✎ Saisie manuelle</button></div><p class="hint" id="modeHint">Cliquez sur « Maintenant » à chaque événement. Vous pouvez ajuster l'heure avant validation.</p>
@@ -140,11 +140,11 @@
         <details open><summary>Informations du chantier (à vérifier sur l’étiquette)</summary><div class="field"><label class="label" for="ref">Référence chantier</label><input type="text" id="ref" placeholder="À lire sur l'étiquette" /></div><div class="field"><label class="label" for="chantier">Nom du chantier</label><input type="text" id="chantier" placeholder="À lire sur l'étiquette" /></div><div class="field"><label class="label" for="client">Client</label><input type="text" id="client" placeholder="À lire sur l'étiquette" /></div><div class="field"><label class="label" for="lieu">Lieu</label><input type="text" id="lieu" placeholder="Ex. : Porte de Versailles – Hall 4" /></div><p class="hint">Lecture photo expérimentale : vérifiez systématiquement les résultats, surtout les numéros. L’analyse se fait dans votre navigateur après chargement du moteur OCR ; aucun envoi à NOVELTY.</p><button class="small-link" type="button" id="saveJob">💾 Garder cette étiquette pour les prochains jours</button></details>
       </section>
       <div class="actions"><button type="submit" class="primary" id="submitButton">Vérifier avant envoi →</button><button type="button" class="small-link" id="newDay">↻ Nouveau pointage (même jour ou autre chantier)</button></div>
-      <section class="card"><div class="section-head"><span class="num">05</span><div><h2>Pointages de démonstration</h2><p>Retrouvez ici les pointages conservés sur cet appareil</p></div></div><div id="localPointages" class="hint">Aucun pointage de démonstration enregistré.</div><button class="small-link" type="button" id="clearPointages">Effacer les pointages de démonstration</button></section><p class="footnote">Avant envoi : horaires modifiables. Après envoi réel : correction soumise à approbation. Cette démonstration ne réalise aucun envoi.</p>
+      <section class="card"><div class="section-head"><span class="num">05</span><div><h2>Pointages conservés sur ce téléphone</h2><p>Copies locales : elles ne prouvent pas la réception ou l’approbation</p></div></div><div id="localPointages" class="hint">Aucun pointage local enregistré.</div><button class="small-link" type="button" id="clearPointages">Effacer les copies locales</button></section><p class="footnote">La messagerie demande une confirmation manuelle d’envoi. Une copie locale ne constitue pas un pointage validé. Les corrections passent par le processus NOVELTY existant.</p>
     </form>
     <div id="correction" class="hidden"><section class="card"><div class="section-head"><span class="num">✎</span><div><h2>Demander une correction</h2><p>Le responsable valide avant toute modification</p></div></div><p class="corr-note">Après un envoi réel, les corrections passeront par les deux responsables NOVELTY et le flux Power Automate existant. Cette démonstration ne transmet aucune demande.</p><div class="field"><label class="label" for="correctionId">Numéro de pointage</label><input type="number" id="correctionId" min="1" inputmode="numeric" placeholder="Numéro reçu par e-mail" /></div><div class="field"><label class="label" for="correctionNom">Nom et prénom</label><input type="text" id="correctionNom" autocomplete="name" placeholder="Votre nom" /></div><div class="field"><label class="label" for="correctionNote">Modification demandée</label><input type="text" id="correctionNote" placeholder="Ex. : remplacer 08:00 par 09:00" /></div><button class="primary" type="button" id="previewCorrection">Prévisualiser la demande →</button></section><p class="footnote">Aucune demande n'est réellement envoyée dans cette démonstration.</p></div>
   </main>
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-content"><div class="modal-head"><h2 id="modalTitle">Récapitulatif</h2><button class="close" type="button" id="closeModal" aria-label="Fermer">×</button></div><div id="modalBody"></div><button type="button" class="primary hidden" id="localSave" style="margin-top:17px">Enregistrer cette simulation sur ce téléphone</button><button type="button" class="small-link" id="backToForm" style="margin-top:17px">Retourner au formulaire</button><p class="footnote">Avant l’envoi réel, les heures restent modifiables. Aucun envoi dans cette démonstration.</p></div></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-content"><div class="modal-head"><h2 id="modalTitle">Récapitulatif</h2><button class="close" type="button" id="closeModal" aria-label="Fermer">×</button></div><div id="modalBody"></div><button type="button" class="primary hidden" id="emailSend" style="margin-top:17px">📧 Préparer l’e-mail de pointage</button><button type="button" class="small-link hidden" id="localSave" style="margin-top:12px">💾 Conserver une copie sur ce téléphone</button><button type="button" class="small-link" id="backToForm" style="margin-top:17px">Retourner au formulaire</button><p class="footnote">Votre pointage n’est transmis que si vous appuyez sur Envoyer dans votre messagerie. Il reste soumis à approbation.</p></div></div>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
   <script>
   (() => { 'use strict';
@@ -347,19 +347,44 @@
     function minutes(hhmm){let [h,m]=hhmm.split(':').map(Number);return h*60+m}
     function renderPointages(){
       const area=$('localPointages'),list=getPointages().slice().reverse();area.innerHTML='';
-      if(!list.length){area.textContent='Aucun pointage de démonstration enregistré.';return}
+      if(!list.length){area.textContent='Aucun pointage local enregistré.';return}
       list.forEach(p=>{const item=document.createElement('div');item.className='local-item';const title=document.createElement('strong');title.textContent=(p.chantier||p.ref||'Chantier')+' · '+humanDate(p.date);const detail=document.createElement('div');detail.textContent=p.arrivee+'–'+p.fin+' · Midi : '+p.midi+' · Soir : '+p.soir;item.append(title,detail);area.appendChild(item)})
     }
     $('clearPointages').addEventListener('click',()=>{if(!confirm('Effacer tous les pointages de démonstration de ce téléphone ?'))return;localStorage.removeItem(pointagesKey);renderPointages();});
     renderPointages();
     $('localSave').addEventListener('click',()=>{
       if(!pendingPointage)return;
-      const items=getPointages();items.push({...pendingPointage,id:'local-'+Date.now()});storeLocal(pointagesKey,items);persistProfile();renderPointages();$('localSave').classList.add('hidden');pendingPointage=null;hideModal();flash('Simulation enregistrée sur cet appareil uniquement. Rien n’a été envoyé à NOVELTY.');
+      const items=getPointages();items.push({...pendingPointage,id:'local-'+Date.now()});storeLocal(pointagesKey,items);persistProfile();renderPointages();$('localSave').classList.add('hidden');pendingPointage=null;hideModal();flash('Copie sauvegardée sur cet appareil. Cela ne confirme aucun envoi à NOVELTY.');
+    });
+    // Le mailto ouvre uniquement le brouillon de l'application de messagerie.
+    // Aucun secret, jeton ou URL de flux Microsoft n'est exposé sur GitHub Pages.
+    // Le destinataire correspond à la boîte NOVELTY utilisée pour le flux Outlook.
+    const pointageRecipient='g.opresco@novelty.fr';
+    function makeEmailBody(p){
+      const payload={
+        technicien:p.technicien, email:p.email, reference:p.ref, chantier:p.chantier,
+        client:p.client, lieu:p.lieu, date:p.date, arrivee:p.arrivee,
+        pause:p.pause, reprise:p.reprise, fin:p.fin,
+        repasMidi:p.midi==='Oui', repasSoir:p.soir==='Oui'
+      };
+      return 'NOVELTY_JSON_START\n'+JSON.stringify(payload,null,2)+'\nNOVELTY_JSON_END';
+    }
+    $('emailSend').addEventListener('click',()=>{
+      if(!pendingPointage)return;
+      if($('lendemain').checked){
+        alert('Les pointages de nuit ne sont pas encore gérés par le flux Microsoft actuel. Ne transmettez pas ce pointage par e-mail : contactez un responsable NOVELTY.');
+        return;
+      }
+      persistProfile();
+      const subject='NOVELTY-POINTAGE-MOBILE';
+      const mailto='mailto:'+pointageRecipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(makeEmailBody(pendingPointage));
+      // iOS/Safari laisse l'utilisateur vérifier le brouillon, puis appuyer sur Envoyer.
+      window.location.href=mailto;
     });
     function humanDate(v){const [y,m,d]=v.split('-');return `${d}/${m}/${y}`}
     function safely(t){return String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
     function stat(k,v){return `<div class="stat"><small>${safely(k)}</small><b>${safely(v)}</b></div>`}
-    function showModal(title,html){$('localSave').classList.add('hidden');$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').classList.add('open');$('closeModal').focus();}
+    function showModal(title,html){$('localSave').classList.add('hidden');$('emailSend').classList.add('hidden');$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').classList.add('open');$('closeModal').focus();}
     function hideModal(){$('modal').classList.remove('open')}
     $('closeModal').addEventListener('click',hideModal);$('backToForm').addEventListener('click',hideModal);
     $('modal').addEventListener('click',e=>{if(e.target===$('modal'))hideModal()});
@@ -385,7 +410,7 @@
       const repeated=duplicate.filter(p=>(meals.midi==='Oui'&&p.midi==='Oui')||(meals.soir==='Oui'&&p.soir==='Oui'));
       const conflict=repeated.length?`<div class="meal-warning"><strong>⚠️ Repas déjà déclaré sur un autre chantier ce jour</strong><p>${safely(repeated.map(p=>`${p.chantier||p.ref} (${[meals.midi==='Oui'&&p.midi==='Oui'?'midi':'',meals.soir==='Oui'&&p.soir==='Oui'?'soir':''].filter(Boolean).join(' et ')})`).join(' ; '))}</p><p>Vous pouvez confirmer cette déclaration. Elle n'est pas bloquée.</p></div>`:'';
       pendingPointage={technicien:name,email:$('email').value.trim(),date:$('date').value,chantier:site,ref:$('ref').value.trim(),client:$('client').value.trim(),lieu:$('lieu').value.trim(),arrivee:$('arrivee').value,pause:$('pause').value,reprise:$('reprise').value,fin:$('fin').value,midi:meals.midi,soir:meals.soir,mode,travailMinutes:workingMinutes};
-      showModal('Pointage à vérifier',`<p style="color:#5e7285;font-size:14px;line-height:1.5">Vérifiez vos horaires. Vous pouvez revenir en arrière et les modifier librement tant que le pointage n’est pas envoyé.</p><div class="summary">${stat('Technicien',name)}${stat('Date',humanDate($('date').value))}${stat('Arrivée',$('arrivee').value)}${stat('Pause',$('pause').value)}${stat('Reprise',$('reprise').value)}${stat('Fin',$('fin').value+($('lendemain').checked?' (+1 jour)':''))}${stat('Travail estimé',(workingMinutes/60).toFixed(2).replace('.',',')+' h')}${stat('Repas midi',meals.midi)}${stat('Repas soir',meals.soir)}${stat('Photo',photoIsSaved?'Étiquette mémorisée':(photo.name || 'Étiquette jointe'))}${stat('Mode de saisie',mode==='live'?'En direct / ajustable':'Manuel')}${stat('Origine des heures',Object.entries(sources).map(([k,v])=>k+': '+(v||'manuel')).join(' · '))}${stat('Référence chantier',$('ref').value.trim()||'À lire sur la photo')}</div>${conflict}<div class="no-send"><strong>Démo uniquement :</strong> aucune photo et aucune information n'ont été envoyées. La connexion sécurisée à SharePoint / Excel sera ajoutée ensuite.</div>`);$('localSave').classList.remove('hidden');
+      showModal('Pointage à vérifier',`<p style="color:#5e7285;font-size:14px;line-height:1.5">Vérifiez vos horaires. Vous pouvez revenir en arrière et les modifier librement tant que le pointage n’est pas envoyé.</p><div class="summary">${stat('Technicien',name)}${stat('Date',humanDate($('date').value))}${stat('Arrivée',$('arrivee').value)}${stat('Pause',$('pause').value)}${stat('Reprise',$('reprise').value)}${stat('Fin',$('fin').value+($('lendemain').checked?' (+1 jour)':''))}${stat('Travail estimé',(workingMinutes/60).toFixed(2).replace('.',',')+' h')}${stat('Repas midi',meals.midi)}${stat('Repas soir',meals.soir)}${stat('Photo',photoIsSaved?'Étiquette mémorisée':(photo.name || 'Étiquette jointe'))}${stat('Mode de saisie',mode==='live'?'En direct / ajustable':'Manuel')}${stat('Origine des heures',Object.entries(sources).map(([k,v])=>k+': '+(v||'manuel')).join(' · '))}${stat('Référence chantier',$('ref').value.trim()||'À lire sur la photo')}</div>${conflict}<div class="no-send"><strong>Envoi par e-mail :</strong> le bouton ci-dessous ouvre un brouillon prérempli dans votre messagerie. Vous devrez appuyer sur <strong>Envoyer</strong>. La photo de l’étiquette n’est pas jointe. Votre pointage sera soumis à l’approbation d’un responsable ; ouvrir le brouillon ne confirme ni l’envoi ni la validation.</div>`);$('localSave').classList.remove('hidden');$('emailSend').classList.remove('hidden');
     });
     $('previewCorrection').addEventListener('click',()=>{
       if(!$('correctionId').value || !$('correctionNom').value.trim() || !$('correctionNote').value.trim()){
